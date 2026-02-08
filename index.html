@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Headline Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .headline-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #headline {
+            font-size: 1.3em;
+            color: #333;
+            font-weight: 600;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .empty-state {
+            color: #999;
+            text-align: center;
+            font-style: italic;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 15px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .reset-btn {
+            background: #6c757d;
+        }
+
+        .reset-btn:hover {
+            box-shadow: 0 10px 25px rgba(108, 117, 125, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .headline-count {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗞️ Fake Headline Generator</h1>
+        
+        <div class="headline-count">
+            Headlines Generated: <span id="count">0</span>
+        </div>
+
+        <div class="headline-box">
+            <div id="headline" class="empty-state">Click "Generate Headline" to start!</div>
+        </div>
+
+        <div class="button-group">
+            <button onclick="generateHeadline()">Generate Headline</button>
+            <button class="reset-btn" onclick="resetGenerator()">Reset</button>
+        </div>
+
+        <div class="footer">
+            <p>Created for fun! Keep generating amazing headlines 🚀</p>
+        </div>
+    </div>
+
+    <script>
+        const subjects = [
+            'salman khan',
+            'virat kolhi',
+            'A mumbai cat',
+            'A group of monkeys',
+            'nirmala sitharaman',
+            'prime minister modi'
+        ];
+
+        const actions = [
+            'launches',
+            'cancel',
+            'dances with',
+            'eats',
+            'declares war on',
+            'orders',
+            'celebrates'
+        ];
+
+        const places = [
+            'at red fort',
+            'in mumbai local train',
+            'a plate of samosa',
+            'inside parliament',
+            'at ganga ghat',
+            'during ipl match',
+            'at india gate'
+        ];
+
+        let headlineCount = 0;
+
+        function getRandomItem(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+
+        function generateHeadline() {
+            const subject = getRandomItem(subjects);
+            const action = getRandomItem(actions);
+            const place = getRandomItem(places);
+
+            const headline = `🔴 BREAKING NEWS: ${subject} ${action} ${place}`;
+            
+            document.getElementById('headline').textContent = headline;
+            headlineCount++;
+            document.getElementById('count').textContent = headlineCount;
+        }
+
+        function resetGenerator() {
+            document.getElementById('headline').textContent = 'Click "Generate Headline" to start!';
+            document.getElementById('headline').classList.add('empty-state');
+            headlineCount = 0;
+            document.getElementById('count').textContent = headlineCount;
+        }
+
+        // Generate headline on Enter key press
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                generateHeadline();
+            }
+        });
+    </script>
+</body>
+</html>
